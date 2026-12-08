@@ -45,7 +45,7 @@ I'm a **backend and full-stack engineer** who likes building things that stay fa
 
 </td>
 <td width="38%" align="center" valign="middle">
-  <img src="assets/stack/vision.svg" width="100%" alt="VISION is built with Node.js, Express, React, MongoDB, Redis, C#" />
+  <img src="assets/stack/vision.svg" width="72%" alt="VISION is built with Node.js, Express, React, MongoDB, Redis, C#" />
   <br><sub>Node.js · Express · React · MongoDB · Redis · C#</sub>
 </td>
 </tr>
