@@ -11,12 +11,12 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/codervinitjangir"><img src="assets/contact/github.svg" width="70" alt="GitHub" /></a>&nbsp;
-  <a href="https://linkedin.com/in/vinitjangir"><img src="assets/contact/linkedin.svg" width="70" alt="LinkedIn" /></a>&nbsp;
-  <a href="mailto:vinitjangirr@gmail.com"><img src="assets/contact/gmail.svg" width="70" alt="Email" /></a>&nbsp;
-  <a href="https://vinitjangir.pages.dev/"><img src="assets/contact/portfolio.svg" width="70" alt="Portfolio" /></a>&nbsp;
-  <a href="https://leetcode.com/u/codervinitjangir"><img src="assets/contact/leetcode.svg" width="70" alt="LeetCode" /></a>&nbsp;
-  <a href="https://codechef.com/users/hardy_glee_46"><img src="assets/contact/codechef.svg" width="70" alt="CodeChef" /></a>&nbsp;
+  <a href="https://github.com/codervinitjangir"><img src="assets/contact/github.svg" width="54" alt="GitHub" /></a>&nbsp;
+  <a href="https://linkedin.com/in/vinitjangir"><img src="assets/contact/linkedin.svg" width="54" alt="LinkedIn" /></a>&nbsp;
+  <a href="mailto:vinitjangirr@gmail.com"><img src="assets/contact/gmail.svg" width="54" alt="Email" /></a>&nbsp;
+  <a href="https://vinitjangir.pages.dev/"><img src="assets/contact/portfolio.svg" width="54" alt="Portfolio" /></a>&nbsp;
+  <a href="https://leetcode.com/u/codervinitjangir"><img src="assets/contact/leetcode.svg" width="54" alt="LeetCode" /></a>&nbsp;
+  <a href="https://codechef.com/users/hardy_glee_46"><img src="assets/contact/codechef.svg" width="54" alt="CodeChef" /></a>&nbsp;
 </p>
 
 <h2 align="center">⚡ Hɪ, I'ᴍ Vɪɴɪᴛ ⚡</h2>
@@ -116,12 +116,12 @@ I'm a **backend and full-stack engineer** who likes building things that stay fa
 <h2 align="center">🤝 Cᴏɴɴᴇᴄᴛ Wɪᴛʜ Mᴇ 🤝</h2>
 
 <p align="center">
-  <a href="https://github.com/codervinitjangir"><img src="assets/contact/github-square.svg" width="70" alt="GitHub" /></a>
-  <a href="https://linkedin.com/in/vinitjangir"><img src="assets/contact/linkedin-square.svg" width="70" alt="LinkedIn" /></a>
-  <a href="mailto:vinitjangirr@gmail.com"><img src="assets/contact/gmail-square.svg" width="70" alt="Email" /></a>
-  <a href="https://vinitjangir.pages.dev/"><img src="assets/contact/portfolio-square.svg" width="70" alt="Portfolio" /></a>
-  <a href="https://leetcode.com/u/codervinitjangir"><img src="assets/contact/leetcode-square.svg" width="70" alt="LeetCode" /></a>
-  <a href="https://codechef.com/users/hardy_glee_46"><img src="assets/contact/codechef-square.svg" width="70" alt="CodeChef" /></a>
+  <a href="https://github.com/codervinitjangir"><img src="assets/contact/github-square.svg" width="54" alt="GitHub" /></a>
+  <a href="https://linkedin.com/in/vinitjangir"><img src="assets/contact/linkedin-square.svg" width="54" alt="LinkedIn" /></a>
+  <a href="mailto:vinitjangirr@gmail.com"><img src="assets/contact/gmail-square.svg" width="54" alt="Email" /></a>
+  <a href="https://vinitjangir.pages.dev/"><img src="assets/contact/portfolio-square.svg" width="54" alt="Portfolio" /></a>
+  <a href="https://leetcode.com/u/codervinitjangir"><img src="assets/contact/leetcode-square.svg" width="54" alt="LeetCode" /></a>
+  <a href="https://codechef.com/users/hardy_glee_46"><img src="assets/contact/codechef-square.svg" width="54" alt="CodeChef" /></a>
 </p>
 
 <p align="center"><sub>Tʜᴀɴᴋs ғᴏʀ sᴛᴏᴘᴘɪɴɢ ʙʏ · ʟᴇᴛ's ʙᴜɪʟᴅ sᴏᴍᴇᴛʜɪɴɢ ✨<br>The graph and the quote refresh every day by GitHub Actions.</sub></p>

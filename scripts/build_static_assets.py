@@ -26,11 +26,6 @@ def values(seq, fmt="{:.1f}"):
 
 
 # ───────────────────────────── header ─────────────────────────────
-PHRASES = [
-    "Smart India Hackathon '26 Grand Finalist",
-    "open source: pgmpy · p5.js · sktime · OpenML",
-    "backend · real-time systems · AI/ML",
-]
 NAME_FONT, CODE_FONT = "Space Grotesk", "JetBrains Mono"
 
 
@@ -43,47 +38,10 @@ def fonts():
     return "\n    ".join(out)
 
 
-def typewriter(t, x, y):
-    """Types each phrase, holds it, deletes it, then moves on to the next one."""
-    cw, size = 10, 17  # every glyph is forced to cw px wide (textLength), so the clip lines up on any font
-    font = f"'{CODE_FONT}', {MONO}"
-    events, slots, now = [], [], 0.0  # events: (time, visible width)
-    for p in PHRASES:
-        start = now
-        for i in range(len(p) + 1):
-            events.append((now, i * cw)); now += 0.065
-        now += 1.9
-        for i in range(len(p), -1, -1):
-            events.append((now, i * cw)); now += 0.025
-        now += 0.35
-        slots.append((start, now))
-    total = now
-    kt = ";".join(f"{e[0] / total:.5f}" for e in events)
-    anim = f'dur="{total:.2f}s" repeatCount="indefinite" calcMode="discrete" keyTimes="{kt}"'
-    texts = []
-    for p, (s0, s1) in zip(PHRASES, slots):
-        keys, vals = ["0"], ["1" if s0 == 0 else "0"]
-        if s0 > 0:
-            keys.append(f"{s0 / total:.5f}"); vals.append("1")
-        if s1 / total < 0.99999:
-            keys.append(f"{s1 / total:.5f}"); vals.append("0")
-        texts.append(
-            f'<text x="{x}" y="{y}" font-family="{font}" font-size="{size}" fill="{t["text"]}" textLength="{len(p) * cw}" lengthAdjust="spacingAndGlyphs" opacity="0">{escape(p)}'
-            f'<animate attributeName="opacity" values="{";".join(vals)}" keyTimes="{";".join(keys)}" dur="{total:.2f}s" repeatCount="indefinite" calcMode="discrete"/></text>'
-        )
-    return (
-        f'<text x="{x - 24}" y="{y}" font-family="{font}" font-size="{size}" font-weight="700" fill="{t["green"]}">❯</text>'
-        f'<clipPath id="type"><rect x="{x}" y="{y - 20}" height="28" width="0"><animate attributeName="width" values="{";".join(str(e[1]) for e in events)}" {anim}/></rect></clipPath>'
-        f'<g clip-path="url(#type)">{"".join(texts)}</g>'
-        f'<rect class="cur" x="{x}" y="{y - 15}" width="10" height="20" rx="2" fill="{t["green"]}"><animate attributeName="x" values="{";".join(str(x + e[1] + 1) for e in events)}" {anim}/></rect>'
-    )
-
-
 def header(t):
-    W, H = 1200, 280
+    W, H = 1200, 240
     cx = W / 2
     code = f"'{CODE_FONT}', {MONO}"
-    longest = max(len(p) for p in PHRASES) * 10
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Vinit Jangir, Founder of VISION, Bengaluru">
   <title>Vinit Jangir</title>
   <defs><clipPath id="frame"><rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="14"/></clipPath></defs>
@@ -91,16 +49,13 @@ def header(t):
     {fonts()}
     .l {{ animation: in .7s ease-out both; }}
     @keyframes in {{ from {{ opacity: 0 }} }}
-    .cur {{ animation: blink 1s steps(1) infinite; }}
-    @keyframes blink {{ 50% {{ opacity: 0 }} }}
   </style>
   <g clip-path="url(#frame)">
     <rect width="{W}" height="{H}" fill="{t["bg"]}"/>
-    <text class="l" x="{cx}" y="78" text-anchor="middle" font-family="{code}" font-size="16" fill="{t["muted"]}"><tspan fill="{t["green"]}">$</tspan> whoami</text>
-    <text class="l" style="animation-delay:.3s" x="{cx}" y="154" text-anchor="middle" font-family="'{NAME_FONT}', {SANS}" font-size="80" font-weight="700" fill="{t["text"]}" letter-spacing="-2">Vinit Jangir</text>
-    <rect class="l" style="animation-delay:.5s" x="{cx - 40}" y="174" width="80" height="4" rx="2" fill="{t["green"]}"/>
-    <text class="l" style="animation-delay:.6s" x="{cx}" y="208" text-anchor="middle" font-family="{code}" font-size="16" fill="{t["muted"]}">Founder @ VISION · B.Tech CSE (AI &amp; ML) · Bengaluru, IN</text>
-    {typewriter(t, cx - longest / 2 + 12, 250)}
+    <text class="l" x="{cx}" y="64" text-anchor="middle" font-family="{code}" font-size="16" fill="{t["muted"]}"><tspan fill="{t["green"]}">$</tspan> whoami</text>
+    <text class="l" style="animation-delay:.3s" x="{cx}" y="140" text-anchor="middle" font-family="'{NAME_FONT}', {SANS}" font-size="80" font-weight="700" fill="{t["text"]}" letter-spacing="-2">Vinit Jangir</text>
+    <rect class="l" style="animation-delay:.5s" x="{cx - 40}" y="160" width="80" height="4" rx="2" fill="{t["green"]}"/>
+    <text class="l" style="animation-delay:.6s" x="{cx}" y="194" text-anchor="middle" font-family="{code}" font-size="16" fill="{t["muted"]}">Founder @ VISION · B.Tech CSE (AI &amp; ML) · Bengaluru, IN</text>
   </g>
   <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="14" fill="none" stroke="{t["border"]}" stroke-width="1.5"/>
 </svg>
