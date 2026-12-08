@@ -1,217 +1,110 @@
-<!-- ═══════════════════════════════════════════════════════════════════════════ -->
-<!--                        VINIT JANGIR — GITHUB PROFILE                    -->
-<!--            Full-Stack Developer · AI/ML Enthusiast · OSS Contributor    -->
-<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--
+  Vinit Jangir · GitHub profile
+  Every visual on this page is an SVG stored in this repo. Stats and the open-source table
+  are refreshed daily by .github/workflows/profile.yml (scripts/update_profile.py).
+-->
 
-<div align="center">
-  <a href="https://github.com/codervinitjangir/codervinitjangir">
-    <img src="https://raw.githubusercontent.com/codervinitjangir/codervinitjangir/main/card.png" width="100%" alt="Vinit Jangir's GitHub Profile README" />
-  </a>
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg" />
+  <img src="assets/header-dark.svg" width="100%" alt="Vinit Jangir · Backend & Full-Stack Engineer" />
+</picture>
 
----
+<p align="center">
+  <a href="https://vinitjangir.pages.dev/"><img src="https://img.shields.io/badge/portfolio-vinitjangir.pages.dev-FFC857?style=flat-square&labelColor=161B22" /></a>
+  <a href="https://linkedin.com/in/vinitjangir"><img src="https://img.shields.io/badge/linkedin-vinitjangir-0A66C2?style=flat-square&logo=linkedin&logoColor=white&labelColor=161B22" /></a>
+  <a href="mailto:vinitjangirr@gmail.com"><img src="https://img.shields.io/badge/email-vinitjangirr%40gmail.com-FF5A5F?style=flat-square&logo=gmail&logoColor=white&labelColor=161B22" /></a>
+  <a href="https://visionexam.xyz"><img src="https://img.shields.io/badge/building-VISION-3FB950?style=flat-square&labelColor=161B22" /></a>
+</p>
 
+### `01` &nbsp;whoami
 
-<!-- ─── MILESTONES & RECOGNITION ────────────────────────────────────────── -->
+I build **backends that stay up under load**: queues, real-time sockets, caches and the boring parts that keep them reliable. Right now that is **[VISION](https://visionexam.xyz)**, an exam and AI proctoring platform I founded, which has run exams for **500+ students**.
 
-<div align="center">
+| | |
+|:--|:--|
+| 🛡️ **Founder** | VISION: lockdown exam browser, live proctoring, sandboxed code grading |
+| 🏆 **Smart India Hackathon '26** | Grand Finalist with *Drishti*, a cybercrime radar for MHA (I4C) |
+| 🌱 **Open source** | Merged PRs in `pgmpy` and `p5.js` (live list below) |
+| 🧠 **Problem solving** | 200+ DSA problems on LeetCode and CodeChef |
+| 🎯 **Looking for** | SDE · Backend · Full-Stack internships |
 
-### 🏅 Milestones & Global Impact
+### `02` &nbsp;flagship: VISION
 
-<br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/vision-architecture-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/vision-architecture-light.svg" />
+  <img src="assets/vision-architecture-dark.svg" width="100%" alt="VISION architecture: clients, Express API, Socket.IO, BullMQ workers, MongoDB, Redis" />
+</picture>
 
-<table width="100%">
+<sub>A C# lockdown browser and a React web app talk to an Express API and a Socket.IO layer that scales out through a Redis adapter. Slow work, like grading untrusted code inside <code>isolated-vm</code>, goes to BullMQ workers so requests stay fast. Live at <a href="https://visionexam.xyz">visionexam.xyz</a>.</sub>
+
+### `03` &nbsp;more work
+
+<table>
   <tr>
-    <td><strong>DSA Specialist</strong></td>
-    <td>Conquered 250+ complex Data Structures & Algorithms problems.</td>
-  </tr>
-  <tr>
-    <td><strong>Open Source Champion</strong></td>
-    <td>Active contributor to <code>pgmpy</code>, <code>sktime</code>, <code>p5.js</code>, <code>openml-python</code>.</td>
-  </tr>
-  <tr>
-    <td><strong>Code Optimization</strong></td>
-    <td>Optimized inference algorithms & fixed bugs in high-scale ML libraries.</td>
-  </tr>
-  <tr>
-    <td><strong>Smart India Hackathon '26</strong></td>
-    <td><strong>Grand Finalist</strong> — Problem Statement SIH26184 for Ministry of Home Affairs (I4C).</td>
-  </tr>
-  <tr>
-    <td><strong>Community Leadership</strong></td>
-    <td>Organizing Committee Member & Anchor at <strong>Polaris School of Technology</strong>.</td>
-  </tr>
-</table>
-
-</div>
-
----
-
-<!-- ─── THE ARSENAL (TECH STACK) ────────────────────────────────────────── -->
-
-<div align="center">
-
-### 🛡️ The Arsenal: Technology & Tools
-
-<br>
-
-<table width="100%">
-  <tr>
-    <td width="50%" align="center"><strong>Core & Languages</strong></td>
-    <td width="50%" align="center"><strong>Backend & Frameworks</strong></td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="https://skillicons.dev/icons?i=python,javascript,typescript,go,cpp,bash&theme=dark" />
+    <td width="33%" valign="top">
+      <b><a href="https://github.com/codervinitjangir/sahayak">Sahayak</a></b><br>
+      <sub><code>FastAPI</code> <code>PostGIS</code> <code>Redis</code></sub><br><br>
+      Real-time roadside assistance dispatch. Ranks nearby helpers with PostGIS geospatial queries and tests new ranking logic in <b>shadow mode</b> before it goes live.
     </td>
-    <td align="center">
-      <img src="https://skillicons.dev/icons?i=nodejs,express,fastapi,mongodb,mysql,firebase,sqlite&theme=dark" />
+    <td width="33%" valign="top">
+      <b><a href="https://github.com/project-drishti-sih26/project-drishti">Drishti</a></b> · <sub>SIH '26 finale</sub><br>
+      <sub><code>Python</code> <code>LightGBM</code> <code>SHAP</code> <code>H3</code></sub><br><br>
+      Flags mule bank accounts used in cybercrime. LightGBM scores each account and <b>SHAP</b> shows investigators why it was flagged.
     </td>
-  </tr>
-  <tr>
-    <td align="center"><strong>DevOps & Infrastructure</strong></td>
-    <td align="center"><strong>AI & Data Tools</strong></td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="https://skillicons.dev/icons?i=docker,kubernetes,aws,terraform,git,github,linux&theme=dark" />
-    </td>
-    <td align="center">
-      <img src="https://skillicons.dev/icons?i=react,tailwind,redux,postman,figma,vite,redis,mysql&theme=dark" />
+    <td width="33%" valign="top">
+      <b><a href="https://github.com/codervinitjangir/AgenticFlow">AgenticFlow</a></b><br>
+      <sub><code>Python</code> <code>LLM agents</code> <code>RAG</code></sub><br><br>
+      Multi-agent workflow orchestrator. Resolves task dependencies between agents and gives them shared <b>RAG memory</b>.
     </td>
   </tr>
 </table>
 
-</div>
+### `04` &nbsp;how I build
 
----
+- **Keep the request path short.** Anything slow goes to a queue and a worker, never the API thread.
+- **Measure before switching.** New logic runs in shadow mode next to the old one until the numbers agree.
+- **Never trust user code.** Submissions run in a sandbox with limits, not in the main process.
+- **Explain the model.** A risk score is useless to an investigator without the reason behind it.
+- **Watch production.** Errors go to Sentry and metrics go to Prometheus, so problems show up before users report them.
 
-<!-- ─── FEATURED PROJECTS SHOWCASE ─────────────────────────────────────────── -->
+### `05` &nbsp;open source
 
-<div align="center">
+<!-- OSS:START -->
+| status | project | pull request | date |
+|:--|:--|:--|:--|
+| ✅ merged | [`pgmpy/pgmpy`](https://github.com/pgmpy/pgmpy) | [\[ENH\] Add \_\_repr\_\_ and \_\_str\_\_ methods for ExpertKnowledge class](https://github.com/pgmpy/pgmpy/pull/3114) | Mar 2026 |
+| ✅ merged | [`pgmpy/pgmpy`](https://github.com/pgmpy/pgmpy) | [docs: fix StructureScore docstring example (#2757)](https://github.com/pgmpy/pgmpy/pull/2769) | Mar 2026 |
+| ✅ merged | [`pgmpy/pgmpy`](https://github.com/pgmpy/pgmpy) | [\[ENH\] Fix failing doctests in pgmpy/base/DAG.py (#2836)](https://github.com/pgmpy/pgmpy/pull/2840) | Mar 2026 |
+| ✅ merged | [`pgmpy/pgmpy`](https://github.com/pgmpy/pgmpy) | [fix: return None for inplace operations in role mixins (#2853)](https://github.com/pgmpy/pgmpy/pull/2862) | Mar 2026 |
+| ✅ merged | [`processing/p5.js`](https://github.com/processing/p5.js) | [docs: remove deprecated beginGeometry() and endGeometry() references](https://github.com/processing/p5.js/pull/8642) | Mar 2026 |
+| 🟡 in review | [`ossf/oss-crs`](https://github.com/ossf/oss-crs) | [fix(import): show a clear error for truncated or invalid bundles](https://github.com/ossf/oss-crs/pull/588) | Dec 2026 |
+| 🟡 in review | [`pgmpy/pgmpy`](https://github.com/pgmpy/pgmpy) | [\[ENH\] Fix seed handling in DiscreteBayesianNetwork.get\_random\_cpds](https://github.com/pgmpy/pgmpy/pull/3105) | Mar 2026 |
+| 🟡 in review | [`openml/openml-python`](https://github.com/openml/openml-python) | [\[MNT\] Fix race condition in OpenMLSplit tests during parallel execution #1641](https://github.com/openml/openml-python/pull/1694) | Mar 2026 |
+<!-- OSS:END -->
 
-### 🏗️ Global Infrastructure Showcase
+### `06` &nbsp;stack
 
-</div>
+| | |
+|:--|:--|
+| **languages** | <img src="assets/stack/languages.svg" height="40" alt="Python, JavaScript, TypeScript, Go, C++" /> |
+| **backend & data** | <img src="assets/stack/backend.svg" height="40" alt="Node.js, Express, FastAPI, MongoDB, PostgreSQL, Redis, Supabase" /> |
+| **frontend** | <img src="assets/stack/frontend.svg" height="40" alt="React, Vite, Tailwind, HTML, CSS" /> |
+| **tools & deploy** | <img src="assets/stack/tools.svg" height="40" alt="Git, GitHub, Docker, Linux, Cloudflare, Vercel, Postman" /> |
 
-<br>
+### `07` &nbsp;telemetry
 
-<table width="100%">
-  <tr>
-    <td width="50%">
-      <a href="https://github.com/codervinitjangir/Ai-secure-exam-browser">
-        <img src="https://img.shields.io/badge/Vision-AI_Proctoring-FFD700?style=for-the-badge&logo=shield" />
-      </a>
-      <br>High-concurrency <b>exam platform</b> scaled to 1,500 students with BullMQ, Redis caching, and real-time Socket.IO.
-    </td>
-    <td width="50%">
-      <a href="https://github.com/codervinitjangir/sahayak">
-        <img src="https://img.shields.io/badge/Sahayak-Dispatch_Engine-FF0000?style=for-the-badge&logo=fastapi" />
-      </a>
-      <br>Real-time <b>roadside dispatch system</b> with PostGIS geospatial ranking, Redis caching, and shadow-mode benchmarking.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <a href="https://github.com/project-drishti-sih26">
-        <img src="https://img.shields.io/badge/Drishti-Cybercrime_Radar-FFD700?style=for-the-badge&logo=target" />
-      </a>
-      <br><b>SIH '26 Grand Finale</b>: Mule-account interception radar with LightGBM, SHAP explainability, and H3 spatial indexing.
-    </td>
-    <td width="50%">
-      <a href="https://github.com/codervinitjangir/AgenticFlow">
-        <img src="https://img.shields.io/badge/AgenticFlow-Workflow_Engine-FF0000?style=for-the-badge&logo=openai" />
-      </a>
-      <br>Robust <b>multi-agent orchestrator</b> for task-oriented agents with dependency resolution and <b>RAG memory</b>.
-    </td>
-  </tr>
-</table>
-
----
-
-<!-- ─── ENGINEERING ANALYTICS & STATS ──────────────────────────────────── -->
-
-<div align="center">
-
-### 📊 System Performance & Analytics
-
-<br>
-
-<table width="100%">
-  <tr>
-    <td width="50%" align="center">
-      <img src="https://github-readme-stats.vercel.app/api?username=codervinitjangir&show_icons=true&theme=radical&icon_color=FFD700&title_color=FF0000&border_color=FF000040&bg_color=0D1117&hide_border=false&count_private=true" alt="Vinit's GitHub Stats" />
-    </td>
-    <td width="50%" align="center">
-      <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=codervinitjangir&layout=compact&theme=radical&title_color=FF0000&border_color=FF000040&bg_color=0D1117&hide_border=false&langs_count=8" alt="Top Languages" />
-    </td>
-  </tr>
-</table>
-
-<br>
-
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=codervinitjangir&theme=radical&ring=FF0000&fire=FFD700&currStreakLabel=FFD700&border=FF000040&background=0D1117" width="100%" alt="GitHub Streak" />
-
-</div>
-
----
-
-<!-- ─── THE CONTRIBUTION SNAKE ────────────────────────────────────────── -->
-
-<div align="center">
-
-### 🐍 The Contribution Pipeline
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/generated/stats-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/generated/stats-light.svg" />
+  <img src="assets/generated/stats-dark.svg" width="100%" alt="GitHub activity stats" />
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/codervinitjangir/codervinitjangir/output/github-snake-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/codervinitjangir/codervinitjangir/output/github-snake.svg" />
-  <img alt="Snake animation" src="https://raw.githubusercontent.com/codervinitjangir/codervinitjangir/output/github-snake-dark.svg" />
+  <img src="https://raw.githubusercontent.com/codervinitjangir/codervinitjangir/output/github-snake-dark.svg" width="100%" alt="Contribution graph eaten by a snake" />
 </picture>
 
-<br>
-
-_"Logic will get you from A to B. Imagination will take you everywhere."_
-
-<br>
-
-<!-- ─── STATUS BADGES ─────────────────────────────────────────────────── -->
-
-[![Profile Views](https://hits.dwyl.com/codervinitjangir/codervinitjangir.svg?style=for-the-badge&color=FFD700)](https://github.com/codervinitjangir/codervinitjangir)
-&nbsp;&nbsp;
-[![Open Source Sentinel](https://img.shields.io/badge/Open_Source-Sentinel-FFD700?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](https://github.com/codervinitjangir)
-&nbsp;&nbsp;
-[![License](https://img.shields.io/github/license/codervinitjangir/codervinitjangir?style=for-the-badge&color=FF0000)](https://github.com/codervinitjangir/codervinitjangir/blob/main/LICENSE)
-&nbsp;&nbsp;
-[![Portfolio](https://img.shields.io/badge/Portfolio-vinitjangir.pages.dev-FF0000?style=for-the-badge&logo=googlechrome&logoColor=white)](https://vinitjangir.pages.dev/)
-
-</div>
-
----
-
-<!-- ─── CONTACT & FOOTER ────────────────────────────────────────────────── -->
-
-<div align="center">
-
-### 📬 Establish Connection
-
-<br>
-
-[![Direct Email](https://img.shields.io/badge/Email-vinitjangirr@gmail.com-FF0000?style=for-the-badge&logo=gmail&logoColor=white)](mailto:vinitjangirr@gmail.com)
-&nbsp;&nbsp;
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Vinit_Jangir-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/vinitjangir)
-&nbsp;&nbsp;
-[![LeetCode](https://img.shields.io/badge/LeetCode-codervinitjangir-FFA116?style=for-the-badge&logo=leetcode&logoColor=white)](https://leetcode.com/u/codervinitjangir)
-&nbsp;&nbsp;
-[![CodeChef](https://img.shields.io/badge/CodeChef-hardy__glee__46-5B4638?style=for-the-badge&logo=codechef&logoColor=white)](https://codechef.com/users/hardy_glee_46)
-&nbsp;&nbsp;
-[![Portfolio](https://img.shields.io/badge/Portfolio-vinitjangir.pages.dev-FFD700?style=for-the-badge&logo=googlechrome&logoColor=white)](https://vinitjangir.pages.dev/)
-
-<br><br>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=1,5,20&height=120&section=footer&animation=twinkling" width="100%" />
-
-</div>
-
-<!-- ═══════════════════════════════════════════════════════════════════════════ -->
-<!--         "The best way to predict the future is to create it."          -->
-<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<sub>This page has no third-party stats servers, so it doesn't break when they go down. Every graphic is an SVG in this repo, and a <a href=".github/workflows/profile.yml">daily GitHub Action</a> refreshes the numbers and the open-source table.</sub>
