@@ -3,9 +3,7 @@
 <!-- ═══════════════════════════════════════════════════════════════════════════ -->
 
 <div align="center">
-  <img src="card.png" width="100%" alt="Vinit Jangir: B.Tech CSE (AI/ML), full-stack and backend developer" />
-
-  <br><br>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=1,5,20&height=160&section=header&text=Vinit%20Jangir&fontSize=52&fontColor=ffffff&animation=fadeIn&desc=B.Tech%20CSE%20(AI%2FML)%20%C2%B7%20Bengaluru%2C%20India&descAlignY=72&fontAlignY=38" width="100%" alt="Vinit Jangir" />
 
   <a href="https://github.com/codervinitjangir">
     <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=20&pause=1200&color=FFD700&center=true&vCenter=true&width=620&lines=Full-Stack+%26+Backend+Developer;Founder+%40+VISION+%E2%80%94+AI+exam+proctoring;Open+source+%C2%B7+pgmpy+%C2%B7+p5.js;Open+to+SDE+%2F+Backend+%2F+Full-Stack+internships" alt="Typing intro" />
