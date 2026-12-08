@@ -1,6 +1,12 @@
 """Daily profile refresh, run by .github/workflows/profile.yml.
 
-Pulls public numbers from the GitHub API and draws assets/generated/stats-{dark,light}.svg
+Pulls public numbers from the GitHub API and draws, in dark and light versions:
+  assets/generated/stats-*.svg     GitHub stats card
+  assets/generated/streak-*.svg    streak card
+  assets/generated/project-*.svg   latest project card
+  assets/generated/contrib-*.svg   top open-source contributions card
+  assets/generated/graph-*.svg     last 31 days contribution graph
+  assets/generated/quote-*.svg     thought of the day
 
 Standard library only, so the workflow has nothing to install and nothing to break.
 Needs GITHUB_TOKEN in the environment.
@@ -13,11 +19,11 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from themes import THEMES, MONO, SANS  # noqa: E402
+from themes import THEMES  # noqa: E402
+import cards  # noqa: E402
 
 USER = os.environ.get("PROFILE_USER", "codervinitjangir")
 TOKEN = os.environ["GITHUB_TOKEN"]
@@ -26,8 +32,16 @@ ROOT = Path(__file__).resolve().parent.parent
 LANG_COLORS = {
     "Python": "#3572A5", "JavaScript": "#F1E05A", "TypeScript": "#3178C6", "Go": "#00ADD8",
     "C++": "#F34B7D", "C": "#555555", "C#": "#178600", "Java": "#B07219", "HTML": "#E34C26",
-    "CSS": "#663399", "Shell": "#89E051", "PowerShell": "#012456", "Jupyter Notebook": "#DA5B0B",
-    "Dockerfile": "#384D54", "Rust": "#DEA584", "Kotlin": "#A97BFF", "SCSS": "#C6538C",
+    "CSS": "#663399", "Shell": "#89E051", "Jupyter Notebook": "#DA5B0B", "Rust": "#DEA584",
+}
+
+# Shown on the "latest project" card when a repo has no GitHub description.
+# Repos with neither are skipped, so half-finished experiments never show up.
+DESCRIPTIONS = {
+    "sahayak": "Real-time roadside help. When a vehicle breaks down, it finds nearby mechanics who are free and can do that exact job, then sends one.",
+    "pollmeter": "Live classroom quizzes and polls for colleges, with analytics so faculty can see who is keeping up.",
+    "DominoGuard": "Privacy-first security simulator that shows how one hacked account can knock over all the others.",
+    "currency-converter": "FluxCurrency: a fast currency converter PWA that keeps working offline.",
 }
 
 
@@ -61,11 +75,13 @@ def graphql(query, **variables):
     return data["data"]
 
 
-def search_prs(q, n):
-    url = "https://api.github.com/search/issues?" + urllib.parse.urlencode(
-        {"q": q, "sort": "updated", "order": "desc", "per_page": n}
-    )
-    return api(url)
+def search(q, n=1):
+    return api("https://api.github.com/search/issues?" + urllib.parse.urlencode({"q": q, "per_page": n}))
+
+
+def nice(date):
+    d = dt.date.fromisoformat(date[:10])
+    return f"{d:%b} {d.day}, {d.year}"
 
 
 # ───────────────────────────── data ─────────────────────────────
@@ -76,13 +92,14 @@ def collect():
           user(login: $login) {
             contributionsCollection {
               totalCommitContributions
-              restrictedContributionsCount
+              totalIssueContributions
               contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } }
               commitContributionsByRepository(maxRepositories: 100) { repository { nameWithOwner } }
               pullRequestContributionsByRepository(maxRepositories: 100) { repository { nameWithOwner } }
             }
-            repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
-              nodes { languages(first: 10, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name } } } }
+            repositories(first: 30, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC,
+                         orderBy: {field: PUSHED_AT, direction: DESC}) {
+              nodes { name nameWithOwner description pushedAt stargazerCount forkCount primaryLanguage { name } }
             }
           }
         }""",
@@ -90,107 +107,94 @@ def collect():
     )["user"]
     cc = d["contributionsCollection"]
 
-    days = [day for w in cc["contributionCalendar"]["weeks"] for day in w["contributionDays"]]
-    days.sort(key=lambda x: x["date"])
-    longest = run = 0
+    days = sorted((day for w in cc["contributionCalendar"]["weeks"] for day in w["contributionDays"]), key=lambda x: x["date"])
+
+    # streaks (today may still be empty, so it doesn't break the current streak)
+    longest, longest_end, run = 0, None, 0
     for day in days:
         run = run + 1 if day["contributionCount"] else 0
-        longest = max(longest, run)
+        if run > longest:
+            longest, longest_end = run, day["date"]
+    tail = days[:-1] if days[-1]["contributionCount"] == 0 else days
     current = 0
-    tail = days[:-1] if days and days[-1]["contributionCount"] == 0 else days  # today may be empty yet
     for day in reversed(tail):
         if not day["contributionCount"]:
             break
         current += 1
 
+    def span(end, length):
+        if not length:
+            return "no active streak"
+        start = (dt.date.fromisoformat(end) - dt.timedelta(days=length - 1)).isoformat()
+        return nice(start) if length == 1 else f"{nice(start)[:-6]} - {nice(end)[:-6]}"
+
     repos = {r["repository"]["nameWithOwner"] for r in cc["commitContributionsByRepository"]}
     repos |= {r["repository"]["nameWithOwner"] for r in cc["pullRequestContributionsByRepository"]}
 
-    langs = {}
-    for node in d["repositories"]["nodes"]:
-        for e in node["languages"]["edges"]:
-            langs[e["node"]["name"]] = langs.get(e["node"]["name"], 0) + e["size"]
+    # open-source PRs to other people's public repos, grouped by repo
+    ext = search(f"author:{USER} is:pr is:public -user:{USER}", 100)
+    by_repo = {}
+    for item in ext["items"]:
+        name = "/".join(item["repository_url"].split("/")[-2:])
+        r = by_repo.setdefault(name, {"name": name, "total": 0, "merged": 0})
+        r["total"] += 1
+        r["merged"] += bool(item.get("pull_request", {}).get("merged_at"))
+    known = {"pgmpy", "processing", "sktime", "openml", "ossf"}  # break ties toward well-known orgs
+    top = sorted(by_repo.values(), key=lambda r: (-r["merged"], -r["total"], r["name"].split("/")[0] not in known, r["name"]))
 
-    merged_public = search_prs(f"author:{USER} is:pr is:merged is:public", 1)["total_count"]
+    project = None
+    for node in d["repositories"]["nodes"]:
+        if node["name"] == USER:
+            continue
+        desc = node["description"] or DESCRIPTIONS.get(node["name"])
+        if desc:
+            project = {
+                "name": node["nameWithOwner"], "description": desc, "pushed": nice(node["pushedAt"]),
+                "language": (node["primaryLanguage"] or {}).get("name"),
+                "stars": node["stargazerCount"], "forks": node["forkCount"],
+            }
+            break
 
     return {
         "contributions": cc["contributionCalendar"]["totalContributions"],
+        "range": f"{nice(days[0]['date'])} - Present",
         "commits": cc["totalCommitContributions"],
-        "prs_merged": merged_public,
+        "issues": cc["totalIssueContributions"],
+        "prs_total": search(f"author:{USER} is:pr is:public")["total_count"],
+        "prs_merged": search(f"author:{USER} is:pr is:merged is:public")["total_count"],
         "repos": len(repos),
         "current_streak": current,
-        "active_days": sum(1 for day in days if day["contributionCount"]),
+        "current_range": span(tail[-1]["date"], current),
         "longest_streak": longest,
-        "langs": sorted(langs.items(), key=lambda kv: -kv[1]),
+        "longest_range": span(longest_end, longest) if longest else "no streak yet",
+        "top": top,
+        "project": project,
+        "last31": days[-31:],
     }
 
 
-# ───────────────────────────── drawing ─────────────────────────────
-def stats_svg(s, t, today):
-    W, H = 1200, 270
-    tiles = [
-        (f"{s['contributions']:,}", "contributions", "last 12 months"),
-        (f"{s['commits']:,}", "commits", "last 12 months"),
-        (f"{s['prs_merged']:,}", "PRs merged", "public, all time"),
-        (f"{s['repos']:,}", "repos contributed", "last 12 months"),
-        (f"{s['active_days']}", "active days", "last 12 months"),
-        (f"{s['longest_streak']}d", "longest streak", "last 12 months"),
-    ]
-    tw = (W - 80) / len(tiles)
-    out = []
-    for i, (val, label, sub) in enumerate(tiles):
-        x = 40 + i * tw
-        if i:
-            out.append(f'<line x1="{x:.0f}" y1="70" x2="{x:.0f}" y2="150" stroke="{t["border"]}"/>')
-        colour = t["gold"] if i % 2 == 0 else t["red"]
-        out.append(
-            f'<text class="v" style="animation-delay:{0.1 * i:.1f}s" x="{x + 20:.0f}" y="112" font-family="{SANS}" font-size="34" font-weight="800" fill="{colour}">{escape(val)}</text>'
-            f'<text x="{x + 20:.0f}" y="134" font-family="{SANS}" font-size="14" font-weight="600" fill="{t["text"]}">{escape(label)}</text>'
-            f'<text x="{x + 20:.0f}" y="152" font-family="{MONO}" font-size="11.5" fill="{t["muted"]}">{escape(sub)}</text>'
-        )
-
-    total = sum(v for _, v in s["langs"]) or 1
-    top = s["langs"][:6]
-    other = total - sum(v for _, v in top)
-    segs = top + ([("Other", other)] if other / total >= 0.005 else [])
-    bx, by, bw = 40, 186, W - 80
-    out.append(f'<clipPath id="bar"><rect x="{bx}" y="{by}" width="{bw}" height="10" rx="5"/></clipPath><g clip-path="url(#bar)">')
-    x = bx
-    for name, v in segs:
-        w = bw * v / total
-        out.append(f'<rect x="{x:.1f}" y="{by}" width="{w + 0.5:.1f}" height="10" fill="{LANG_COLORS.get(name, t["muted"])}"/>')
-        x += w
-    out.append("</g>")
-    lx = bx
-    for name, v in segs:
-        label = f"{name} {100 * v / total:.1f}%"
-        out.append(
-            f'<circle cx="{lx + 5}" cy="{by + 34}" r="5" fill="{LANG_COLORS.get(name, t["muted"])}"/>'
-            f'<text x="{lx + 16}" y="{by + 38}" font-family="{MONO}" font-size="12.5" fill="{t["muted"]}">{escape(label)}</text>'
-        )
-        lx += 16 + len(label) * 7.6 + 22
-
-    body = "\n  ".join(out)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="GitHub activity for {USER}">
-  <title>GitHub activity · {USER}</title>
-  <style>.v {{ animation: in .6s ease-out both; }} @keyframes in {{ from {{ opacity: 0 }} }}</style>
-  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="14" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.5"/>
-  <text x="40" y="46" font-family="{SANS}" font-size="18" font-weight="800" fill="{t["text"]}">Telemetry <tspan font-weight="400" fill="{t["muted"]}">· live from the GitHub API</tspan></text>
-  <text x="{W - 40}" y="46" text-anchor="end" font-family="{MONO}" font-size="12" fill="{t["muted"]}"><tspan fill="{t["green"]}">●</tspan> refreshed {today} by GitHub Actions</text>
-  {body}
-</svg>
-'''
-
-
 def main():
-    today = dt.date.today().isoformat()
+    today = dt.date.today()
     s = collect()
+    quotes = json.loads((ROOT / "scripts" / "quotes.json").read_text(encoding="utf-8"))
+    quote = quotes[today.toordinal() % len(quotes)]
+
     gen = ROOT / "assets" / "generated"
     gen.mkdir(parents=True, exist_ok=True)
-    for name, theme in THEMES.items():
-        (gen / f"stats-{name}.svg").write_text(stats_svg(s, theme, today), encoding="utf-8")
+    for name, t in THEMES.items():
+        out = {
+            "stats": cards.stats_card(s, t),
+            "streak": cards.streak_card(s, t),
+            "contrib": cards.contrib_card(s["top"], t),
+            "graph": cards.graph_card(s["last31"], t),
+            "quote": cards.quote_card(quote, t),
+        }
+        if s["project"]:
+            out["project"] = cards.project_card(s["project"], t, LANG_COLORS)
+        for kind, svg in out.items():
+            (gen / f"{kind}-{name}.svg").write_text(svg, encoding="utf-8")
 
-    print(json.dumps({k: v for k, v in s.items() if k != "langs"}), s["langs"][:6])
+    print(json.dumps({k: v for k, v in s.items() if k not in ("last31",)}, indent=1))
 
 
 if __name__ == "__main__":

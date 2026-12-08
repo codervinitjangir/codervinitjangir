@@ -1,7 +1,7 @@
 <!--
   Vinit Jangir · GitHub profile
   Every graphic here is an SVG in this repo (scripts/build_static_assets.py).
-  The stats card is refreshed daily by .github/workflows/profile.yml.
+  The stats cards, graph and quote are refreshed daily by .github/workflows/profile.yml.
 -->
 
 <picture>
@@ -87,18 +87,56 @@ I'm a **backend and full-stack engineer** who likes building things that stay fa
 <h2 align="center">🛠️ Tᴇᴄʜ sᴛᴀᴄᴋ 🛠️</h2>
 
 <p align="center">
-  <img src="assets/stack/languages.svg" height="48" alt="Python, JavaScript, TypeScript, Go, C++" /><br><br>
-  <img src="assets/stack/backend.svg" height="48" alt="Node.js, Express, FastAPI, MongoDB, PostgreSQL, Redis, Supabase" /><br><br>
-  <img src="assets/stack/frontend.svg" height="48" alt="React, Vite, Tailwind, HTML, CSS" /><br><br>
-  <img src="assets/stack/tools.svg" height="48" alt="Git, GitHub, Docker, Linux, Cloudflare, Vercel, Postman" />
+  <img src="assets/stack-cloud.svg" width="85%" alt="Node.js, Python, TypeScript, React, Redis, MongoDB, FastAPI, Docker, PostgreSQL, JavaScript, Express, Go, Tailwind, Vite, C++, Linux, Git, Supabase, C#, HTML, CSS, GitHub, Cloudflare, Vercel, Postman, VS Code, Bash, Nginx" />
 </p>
 
 <h2 align="center">📊 Gɪᴛʜᴜʙ sᴛᴀᴛs 📊</h2>
 
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <h3>Gɪᴛʜᴜʙ Sᴛᴀᴛs</h3>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/stats-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/generated/stats-light.svg" />
-  <img src="assets/generated/stats-dark.svg" width="100%" alt="GitHub activity stats" />
+  <img src="assets/generated/stats-dark.svg" width="100%" alt="GitHub stats: commits, pull requests, merge rate" />
+</picture>
+    </td>
+    <td width="50%" align="center">
+      <h3>Sᴛʀᴇᴀᴋ Sᴛᴀᴛs</h3>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/generated/streak-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/generated/streak-light.svg" />
+  <img src="assets/generated/streak-dark.svg" width="100%" alt="Contribution streak stats" />
+</picture>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <h3>Lᴀᴛᴇsᴛ Pʀᴏᴊᴇᴄᴛ</h3>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/generated/project-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/generated/project-light.svg" />
+  <img src="assets/generated/project-dark.svg" width="100%" alt="My most recently updated project" />
+</picture>
+    </td>
+    <td width="50%" align="center">
+      <h3>Tᴏᴘ Cᴏɴᴛʀɪʙᴜᴛɪᴏɴs</h3>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/generated/contrib-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/generated/contrib-light.svg" />
+  <img src="assets/generated/contrib-dark.svg" width="100%" alt="Open-source repositories I contribute to" />
+</picture>
+    </td>
+  </tr>
+</table>
+
+<h2 align="center">📈 Cᴏɴᴛʀɪʙᴜᴛɪᴏɴ Gʀᴀᴘʜ 📈</h2>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/generated/graph-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/generated/graph-light.svg" />
+  <img src="assets/generated/graph-dark.svg" width="100%" alt="Contributions over the last 31 days" />
 </picture>
 
 <picture>
@@ -107,4 +145,25 @@ I'm a **backend and full-stack engineer** who likes building things that stay fa
   <img src="https://raw.githubusercontent.com/codervinitjangir/codervinitjangir/output/github-snake-dark.svg" width="100%" alt="Contribution graph eaten by a snake" />
 </picture>
 
-<p align="center"><sub>Tʜᴀɴᴋs ғᴏʀ sᴛᴏᴘᴘɪɴɢ ʙʏ · ʟᴇᴛ's ʙᴜɪʟᴅ sᴏᴍᴇᴛʜɪɴɢ ✨</sub></p>
+<h2 align="center">🌟 Tʜᴏᴜɢʜᴛ ᴏғ ᴛʜᴇ Dᴀʏ 🌟</h2>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/generated/quote-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/generated/quote-light.svg" />
+  <img src="assets/generated/quote-dark.svg" width="85%" alt="Thought of the day" />
+</picture>
+</p>
+
+<h2 align="center">🤝 Cᴏɴɴᴇᴄᴛ Wɪᴛʜ Mᴇ 🤝</h2>
+
+<p align="center">
+  <a href="https://github.com/codervinitjangir"><img src="assets/contact/github-square.svg" width="56" height="56" alt="GitHub" /></a>
+  <a href="https://linkedin.com/in/vinitjangir"><img src="assets/contact/linkedin-square.svg" width="56" height="56" alt="LinkedIn" /></a>
+  <a href="mailto:vinitjangirr@gmail.com"><img src="assets/contact/gmail-square.svg" width="56" height="56" alt="Email" /></a>
+  <a href="https://vinitjangir.pages.dev/"><img src="assets/contact/portfolio-square.svg" width="56" height="56" alt="Portfolio" /></a>
+  <a href="https://leetcode.com/u/codervinitjangir"><img src="assets/contact/leetcode-square.svg" width="56" height="56" alt="LeetCode" /></a>
+  <a href="https://codechef.com/users/hardy_glee_46"><img src="assets/contact/codechef-square.svg" width="56" height="56" alt="CodeChef" /></a>
+</p>
+
+<p align="center"><sub>Tʜᴀɴᴋs ғᴏʀ sᴛᴏᴘᴘɪɴɢ ʙʏ · ʟᴇᴛ's ʙᴜɪʟᴅ sᴏᴍᴇᴛʜɪɴɢ ✨<br>Cards, graph and quote refresh every day by GitHub Actions.</sub></p>

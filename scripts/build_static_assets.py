@@ -151,11 +151,65 @@ def round_icon(slug, colour):
 '''
 
 
+# ───────────────────────────── tech-stack cloud ─────────────────────────────
+CLOUD = [
+    "nodejs", "python", "ts", "react", "redis", "mongodb", "fastapi", "docker", "postgres", "js",
+    "express", "go", "tailwind", "vite", "cpp", "linux", "git", "supabase", "cs", "html",
+    "css", "github", "cloudflare", "vercel", "postman", "vscode", "bash", "nginx",
+]
+
+
+def cloud(t):
+    """Icons scattered on a sunflower spiral, big and bright in the middle, small and faded at the edge."""
+    import math
+    W, H = 1000, 560
+    cx, cy = W / 2, H / 2
+    out = []
+    n = len(CLOUD)
+    for i, name in enumerate(CLOUD):
+        k = i + 0.6
+        r = 47 * math.sqrt(k)
+        a = k * 2.39996  # golden angle
+        x, y = cx + 1.65 * r * math.cos(a), cy + 0.98 * r * math.sin(a)
+        size = 72 - 26 * i / (n - 1)
+        op = 1 if i < 10 else (0.8 if i < 20 else 0.55)
+        dur = 3.2 + (i * 7 % 10) / 4
+        out.append(
+            f'<g transform="translate({x - size / 2:.0f} {y - size / 2:.0f})" opacity="{op}">'
+            f'<g class="fl" style="animation-duration:{dur:.2f}s;animation-delay:-{(i * 0.37) % dur:.2f}s">'
+            f'<image href="{tech_icon(name)}" width="{size:.0f}" height="{size:.0f}"/></g></g>'
+        )
+    body = "\n  ".join(out)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Tech stack: {", ".join(CLOUD)}">
+  <title>Tech stack</title>
+  <style>
+    .fl {{ animation: fl ease-in-out infinite alternate; }}
+    @keyframes fl {{ from {{ transform: translateY(-5px) }} to {{ transform: translateY(5px) }} }}
+  </style>
+  {body}
+</svg>
+'''
+
+
+def square_icon(slug, colour):
+    raw = fetch(f"https://cdn.jsdelivr.net/npm/simple-icons@11/icons/{slug}.svg", f"si-{slug}.svg").decode()
+    path = re.search(r'<path d="([^"]+)"', raw).group(1)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".18"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>
+  <rect width="64" height="64" rx="15" fill="{colour}"/>
+  <rect width="64" height="64" rx="15" fill="url(#s)"/>
+  <g transform="translate(16 16) scale(1.3333)"><path d="{path}" fill="#FFFFFF"/></g>
+</svg>
+'''
+
+
 if __name__ == "__main__":
     for name, theme in THEMES.items():
         (OUT / f"header-{name}.svg").write_text(header(theme), encoding="utf-8")
         (OUT / f"orgs-{name}.svg").write_text(orgs(theme), encoding="utf-8")
+    (OUT / "stack-cloud.svg").write_text(cloud(THEMES["dark"]), encoding="utf-8")
     (OUT / "contact").mkdir(exist_ok=True)
     for name, (slug, colour) in CONTACTS.items():
         (OUT / "contact" / f"{name}.svg").write_text(round_icon(slug, colour), encoding="utf-8")
-    print("built header, orgs and contact icons")
+        (OUT / "contact" / f"{name}-square.svg").write_text(square_icon(slug, colour), encoding="utf-8")
+    print("built header, orgs, stack cloud and contact icons")

@@ -11,6 +11,7 @@ THEMES = {
         "gold": "#FFC857",
         "green": "#3FB950",
         "grid": "#21262D",
+        "tint": "#2B1219",
     },
     "light": {
         "bg": "#FFFFFF",
@@ -22,6 +23,7 @@ THEMES = {
         "gold": "#9A6700",
         "green": "#1A7F37",
         "grid": "#EAEEF2",
+        "tint": "#FFF1E3",
     },
 }
 
