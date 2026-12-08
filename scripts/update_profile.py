@@ -1,7 +1,6 @@
 """Daily profile refresh, run by .github/workflows/profile.yml.
 
-1. Pulls public numbers from the GitHub API and draws assets/generated/stats-{dark,light}.svg
-2. Rewrites the open-source section of README.md between the OSS markers
+Pulls public numbers from the GitHub API and draws assets/generated/stats-{dark,light}.svg
 
 Standard library only, so the workflow has nothing to install and nothing to break.
 Needs GITHUB_TOKEN in the environment.
@@ -9,7 +8,6 @@ Needs GITHUB_TOKEN in the environment.
 import datetime as dt
 import json
 import os
-import re
 import sys
 import time
 import urllib.error
@@ -24,8 +22,6 @@ from themes import THEMES, MONO, SANS  # noqa: E402
 USER = os.environ.get("PROFILE_USER", "codervinitjangir")
 TOKEN = os.environ["GITHUB_TOKEN"]
 ROOT = Path(__file__).resolve().parent.parent
-# Own orgs are not "open source contributions"
-EXCLUDE_OWNERS = ["codervinitjangir", "SafetyRabbitLabs", "project-drishti-sih26"]
 
 LANG_COLORS = {
     "Python": "#3572A5", "JavaScript": "#F1E05A", "TypeScript": "#3178C6", "Go": "#00ADD8",
@@ -129,28 +125,6 @@ def collect():
     }
 
 
-def md_text(s):
-    s = s.strip()
-    for ch in "\\|[]_*`<>":
-        s = s.replace(ch, "\\" + ch)
-    return s
-
-
-def oss_lines():
-    excl = " ".join(f"-user:{o}" for o in EXCLUDE_OWNERS)
-    base = f"author:{USER} is:pr is:public {excl}"
-    lines = []
-    for item in search_prs(f"{base} is:merged", 6)["items"]:
-        repo = item["repository_url"].split("/repos/")[1]
-        when = dt.datetime.fromisoformat(item["closed_at"].replace("Z", "+00:00")).strftime("%b %Y")
-        lines.append(f"| ✅ merged | [`{repo}`](https://github.com/{repo}) | [{md_text(item['title'])}]({item['html_url']}) | {when} |")
-    for item in search_prs(f"{base} is:open", 3)["items"]:
-        repo = item["repository_url"].split("/repos/")[1]
-        when = dt.datetime.fromisoformat(item["created_at"].replace("Z", "+00:00")).strftime("%b %Y")
-        lines.append(f"| 🟡 in review | [`{repo}`](https://github.com/{repo}) | [{md_text(item['title'])}]({item['html_url']}) | {when} |")
-    return lines
-
-
 # ───────────────────────────── drawing ─────────────────────────────
 def stats_svg(s, t, today):
     W, H = 1200, 270
@@ -199,7 +173,7 @@ def stats_svg(s, t, today):
     body = "\n  ".join(out)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="GitHub activity for {USER}">
   <title>GitHub activity · {USER}</title>
-  <style>.v {{ opacity: 0; animation: in .6s ease-out forwards; }} @keyframes in {{ to {{ opacity: 1 }} }}</style>
+  <style>.v {{ animation: in .6s ease-out both; }} @keyframes in {{ from {{ opacity: 0 }} }}</style>
   <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="14" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.5"/>
   <text x="40" y="46" font-family="{SANS}" font-size="18" font-weight="800" fill="{t["text"]}">Telemetry <tspan font-weight="400" fill="{t["muted"]}">· live from the GitHub API</tspan></text>
   <text x="{W - 40}" y="46" text-anchor="end" font-family="{MONO}" font-size="12" fill="{t["muted"]}"><tspan fill="{t["green"]}">●</tspan> refreshed {today} by GitHub Actions</text>
@@ -216,23 +190,6 @@ def main():
     for name, theme in THEMES.items():
         (gen / f"stats-{name}.svg").write_text(stats_svg(s, theme, today), encoding="utf-8")
 
-    # The OSS table is best-effort: if search is rate limited, keep yesterday's table.
-    try:
-        lines = oss_lines()
-    except Exception as e:  # noqa: BLE001
-        print(f"open-source table skipped: {e}", file=sys.stderr)
-        lines = None
-    if lines:
-        readme = ROOT / "README.md"
-        text = readme.read_text(encoding="utf-8")
-        table = "| status | project | pull request | date |\n|:--|:--|:--|:--|\n" + "\n".join(lines)
-        text = re.sub(
-            r"(<!-- OSS:START -->).*?(<!-- OSS:END -->)",
-            lambda m: f"{m.group(1)}\n{table}\n{m.group(2)}",
-            text,
-            flags=re.S,
-        )
-        readme.write_text(text, encoding="utf-8", newline="\n")
     print(json.dumps({k: v for k, v in s.items() if k != "langs"}), s["langs"][:6])
 
 
