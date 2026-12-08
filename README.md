@@ -2,7 +2,7 @@
 <!--                        VINIT JANGIR — GITHUB PROFILE                        -->
 <!-- ═══════════════════════════════════════════════════════════════════════════ -->
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:8B0000,100:FF0000&height=200&section=header&text=Vinit%20Jangir&fontSize=60&fontColor=FFD700&animation=fadeIn&desc=Full-Stack%20%26%20Backend%20Developer%20%C2%B7%20Founder%20%40%20VISION&descSize=18&descAlignY=72&fontAlignY=38" width="100%" alt="Vinit Jangir" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:8B0000,100:FF0000&height=200&section=header&text=Vinit%20Jangir&fontSize=60&fontColor=FFD700&animation=fadeIn&desc=Full-Stack%20and%20Backend%20Developer&descSize=18&descAlignY=72&fontAlignY=38" width="100%" alt="Vinit Jangir" />
 
 <div align="center">
   <a href="https://github.com/codervinitjangir">
