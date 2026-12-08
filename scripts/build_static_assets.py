@@ -30,8 +30,9 @@ def globe(t, cx, cy, R):
     """A wireframe Earth spinning on its axis, with Bengaluru lit up and two satellites."""
     spin = 24  # seconds per full turn
     out = [
-        f'<circle cx="{cx}" cy="{cy}" r="{R + 26}" fill="url(#glow)"/>',
-        f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="url(#sea)" stroke="{t["n1"]}" stroke-width="2"/>',
+        f'<circle cx="{cx}" cy="{cy}" r="{R + 26}" fill="url(#glow)"><animate attributeName="r" values="{R + 18};{R + 34};{R + 18}" dur="4s" repeatCount="indefinite"/></circle>',
+        f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="url(#sea)" stroke="{t["n1"]}" stroke-width="2.5">'
+        f'<animate attributeName="stroke" values="{t["n1"]};{t["n2"]};{t["n3"]};{t["n1"]}" dur="9s" repeatCount="indefinite"/></circle>',
     ]
     # latitude rings (seen slightly from above)
     for lat in (-60, -30, 0, 30, 60):
@@ -68,6 +69,90 @@ def globe(t, cx, cy, R):
     for i, colour in enumerate((t["n2"], t["n1"])):
         out.append(f'<circle r="6" fill="{colour}"><animateMotion dur="9s" begin="-{4.5 * i}s" repeatCount="indefinite" path="{orbit}"/></circle>')
     out.append("</g>")
+    rx2, ry2 = R + 22, 20
+    orbit2 = f"M{cx + rx2},{cy} a{rx2},{ry2} 0 1,0 -{2 * rx2},0 a{rx2},{ry2} 0 1,0 {2 * rx2},0"
+    out.append(f'<g transform="rotate(28 {cx} {cy})"><ellipse cx="{cx}" cy="{cy}" rx="{rx2}" ry="{ry2}" fill="none" stroke="{t["n3"]}" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="2 5"/>'
+               f'<circle r="5" fill="{t["n3"]}"><animateMotion dur="6s" repeatCount="indefinite" path="{orbit2}"/></circle></g>')
+    return "\n    ".join(out)
+
+
+PHRASES = [
+    "building VISION, AI exam proctoring for 500+ students",
+    "Smart India Hackathon '26 Grand Finalist",
+    "open source: pgmpy · p5.js · sktime · OpenML",
+    "backend · real-time systems · AI/ML",
+]
+
+
+def typewriter(t, x, y):
+    """Types each phrase, holds it, deletes it, then moves on to the next one."""
+    cw, size = 10, 17  # every glyph is forced to cw px wide (textLength), so the clip lines up on any font
+    events, phrase_slots, now = [], [], 0.0  # events: (time, visible width)
+    for p in PHRASES:
+        start = now
+        for i in range(len(p) + 1):
+            events.append((now, i * cw)); now += 0.065
+        now += 1.9
+        for i in range(len(p), -1, -1):
+            events.append((now, i * cw)); now += 0.025
+        now += 0.35
+        phrase_slots.append((start, now))
+    total = now
+    kt = ";".join(f"{e[0] / total:.5f}" for e in events)
+    widths = ";".join(str(e[1]) for e in events)
+    curx = ";".join(f"{x + e[1] + 1}" for e in events)
+    anim = f'dur="{total:.2f}s" repeatCount="indefinite" calcMode="discrete" keyTimes="{kt}"'
+    texts = []
+    for p, (s0, s1) in zip(PHRASES, phrase_slots):
+        k0, k1 = s0 / total, s1 / total
+        keys, vals = ["0"], ["0"]
+        if k0 > 0:
+            keys.append(f"{k0:.5f}"); vals.append("1")
+        else:
+            vals[0] = "1"
+        if k1 < 0.99999:
+            keys.append(f"{k1:.5f}"); vals.append("0")
+        texts.append(
+            f'<text x="{x}" y="{y}" font-family="{MONO}" font-size="{size}" fill="{t["text"]}" textLength="{len(p) * cw}" lengthAdjust="spacingAndGlyphs" opacity="0">{escape(p)}'
+            f'<animate attributeName="opacity" values="{";".join(vals)}" keyTimes="{";".join(keys)}" dur="{total:.2f}s" repeatCount="indefinite" calcMode="discrete"/></text>'
+        )
+    return (
+        f'<text x="{x - 24}" y="{y}" font-family="{MONO}" font-size="{size}" font-weight="700" fill="{t["n3"]}">❯</text>'
+        f'<clipPath id="type"><rect x="{x}" y="{y - 20}" height="28" width="0"><animate attributeName="width" values="{widths}" {anim}/></rect></clipPath>'
+        f'<g clip-path="url(#type)">{"".join(texts)}</g>'
+        f'<rect class="cur" x="{x}" y="{y - 15}" width="10" height="20" rx="2" fill="{t["n1"]}"><animate attributeName="x" values="{curx}" {anim}/></rect>'
+    )
+
+
+def sky(t, W, H):
+    """Slow aurora blobs, twinkling stars and the odd shooting star."""
+    import random
+    rnd = random.Random(7)
+    out = []
+    for colour, (x, y), path, dur in (
+        (t["n1"], (260, 60), "0 0;160 60;-60 120;0 0", 18),
+        (t["n2"], (720, 260), "0 0;-180 -40;-60 -120;0 0", 22),
+        (t["n3"], (1050, 40), "0 0;-140 120;60 80;0 0", 20),
+    ):
+        out.append(
+            f'<circle cx="{x}" cy="{y}" r="170" fill="{colour}" opacity="{t["aurora"]}" filter="url(#blur)">'
+            f'<animateTransform attributeName="transform" type="translate" values="{path}" dur="{dur}s" repeatCount="indefinite"/></circle>'
+        )
+    for _ in range(46):
+        x, y = rnd.uniform(10, W - 10), rnd.uniform(44, H - 10)
+        dur = rnd.uniform(2, 5)
+        out.append(
+            f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rnd.uniform(0.7, 1.7):.1f}" fill="{t["text"]}">'
+            f'<animate attributeName="opacity" values=".15;.9;.15" dur="{dur:.1f}s" begin="-{rnd.uniform(0, dur):.1f}s" repeatCount="indefinite"/></circle>'
+        )
+    # shooting star: crosses the sky once every 9 seconds
+    dx, dy = 0.954, 0.300
+    out.append(
+        f'<g opacity="0"><line x1="0" y1="0" x2="{-130 * dx:.1f}" y2="{-130 * dy:.1f}" stroke="url(#meteor)" stroke-width="2.5" stroke-linecap="round"/>'
+        f'<circle r="2.5" fill="#FFFFFF"/>'
+        f'<animateTransform attributeName="transform" type="translate" values="180 30;880 250;880 250" keyTimes="0;.14;1" dur="9s" begin="2s" repeatCount="indefinite"/>'
+        f'<animate attributeName="opacity" values="1;0;0" keyTimes="0;.14;1" dur="9s" begin="2s" repeatCount="indefinite"/></g>'
+    )
     return "\n    ".join(out)
 
 
@@ -76,36 +161,43 @@ def header(t):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Vinit Jangir, Founder of VISION, Bengaluru">
   <title>Vinit Jangir</title>
   <defs>
-    <linearGradient id="name" x1="0" x2=".6" spreadMethod="reflect">
-      <stop offset="0" stop-color="{t["n1"]}"/><stop offset="1" stop-color="{t["n2"]}"/>
-      <animateTransform attributeName="gradientTransform" type="translate" values="0;.6;0" dur="6s" repeatCount="indefinite"/>
+    <linearGradient id="name" x1="0" x2=".7" spreadMethod="reflect">
+      <stop offset="0" stop-color="{t["n1"]}"/><stop offset=".5" stop-color="{t["n2"]}"/><stop offset="1" stop-color="{t["n3"]}"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="0;.7;0" dur="7s" repeatCount="indefinite"/>
     </linearGradient>
-    <radialGradient id="sea" cx=".35" cy=".3"><stop offset="0" stop-color="{t["n1"]}" stop-opacity=".35"/><stop offset="1" stop-color="{t["n2"]}" stop-opacity=".12"/></radialGradient>
-    <radialGradient id="glow"><stop offset=".7" stop-color="{t["n1"]}" stop-opacity=".18"/><stop offset="1" stop-color="{t["n1"]}" stop-opacity="0"/></radialGradient>
-    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="{t["grid"]}"/></pattern>
+    <linearGradient id="bar" x1="0" x2=".5" spreadMethod="reflect">
+      <stop offset="0" stop-color="{t["n1"]}"/><stop offset=".5" stop-color="{t["n2"]}"/><stop offset="1" stop-color="{t["n3"]}"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="0;1" dur="5s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="meteor" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-124" y2="-39"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <radialGradient id="sea" cx=".35" cy=".3"><stop offset="0" stop-color="{t["n1"]}" stop-opacity=".4"/><stop offset=".6" stop-color="{t["n2"]}" stop-opacity=".18"/><stop offset="1" stop-color="{t["n3"]}" stop-opacity=".15"/></radialGradient>
+    <radialGradient id="glow"><stop offset=".65" stop-color="{t["n1"]}" stop-opacity=".25"/><stop offset="1" stop-color="{t["n2"]}" stop-opacity="0"/></radialGradient>
+    <filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="55"/></filter>
+    <filter id="neon" x="-10%" y="-40%" width="120%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="9" flood-color="{t["n2"]}" flood-opacity=".6"/></filter>
     <clipPath id="frame"><rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="16"/></clipPath>
   </defs>
   <style>
-    .l {{ animation: in .6s ease-out both; }}
-    .d1 {{ animation-delay: .2s }} .d2 {{ animation-delay: .6s }} .d3 {{ animation-delay: 1s }} .d4 {{ animation-delay: 1.4s }}
-    @keyframes in {{ from {{ opacity: 0 }} }}
+    .l {{ animation: in .7s ease-out both; }}
+    .d1 {{ animation-delay: .2s }} .d2 {{ animation-delay: .5s }} .d3 {{ animation-delay: .9s }}
+    @keyframes in {{ from {{ opacity: 0; transform: translateY(8px) }} }}
     .cur {{ animation: blink 1s steps(1) infinite; }}
     @keyframes blink {{ 50% {{ opacity: 0 }} }}
   </style>
   <g clip-path="url(#frame)">
     <rect width="{W}" height="{H}" fill="{t["bg"]}"/>
-    <rect width="{W}" height="{H}" fill="url(#dots)"/>
-    <rect width="{W}" height="36" fill="{t["panel"]}"/>
-    <line x1="0" y1="36" x2="{W}" y2="36" stroke="{t["border"]}"/>
+    {sky(t, W, H)}
+    <rect width="{W}" height="36" fill="{t["panel"]}" opacity=".92"/>
+    <rect y="36" width="{W}" height="2" fill="url(#bar)"/>
+    <rect y="{H - 4}" width="{W}" height="4" fill="url(#bar)"/>
     <circle cx="22" cy="18" r="6" fill="#FF5F56"/><circle cx="42" cy="18" r="6" fill="#FFBD2E"/><circle cx="62" cy="18" r="6" fill="#27C93F"/>
     <text x="{W / 2}" y="23" text-anchor="middle" font-family="{MONO}" font-size="13" fill="{t["muted"]}">vinit@github: ~</text>
 
-    <text class="l d1" x="48" y="98" font-family="{MONO}" font-size="17" fill="{t["muted"]}"><tspan fill="{t["green"]}">$</tspan> whoami</text>
-    <text class="l d2" x="44" y="176" font-family="{SANS}" font-size="72" font-weight="800" fill="url(#name)" letter-spacing="-1.5">Vinit Jangir</text>
-    <text class="l d3" x="48" y="222" font-family="{MONO}" font-size="16" fill="{t["muted"]}">Founder @ VISION · B.Tech CSE (AI &amp; ML) · Bengaluru, IN</text>
-    <rect class="l d4 cur" x="48" y="242" width="11" height="20" rx="2" fill="{t["n1"]}"/>
+    <text class="l d1" x="48" y="94" font-family="{MONO}" font-size="17" fill="{t["muted"]}"><tspan fill="{t["green"]}">$</tspan> whoami</text>
+    <text class="l d2" x="44" y="168" font-family="{SANS}" font-size="74" font-weight="800" fill="url(#name)" letter-spacing="-1.5" filter="url(#neon)">Vinit Jangir</text>
+    <text class="l d3" x="48" y="208" font-family="{MONO}" font-size="16" fill="{t["muted"]}">Founder @ VISION · B.Tech CSE (AI &amp; ML) · Bengaluru, IN</text>
+    {typewriter(t, 72, 252)}
 
-    {globe(t, 975, 170, 84)}
+    {globe(t, 975, 168, 84)}
   </g>
   <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="16" fill="none" stroke="{t["border"]}" stroke-width="1.5"/>
 </svg>

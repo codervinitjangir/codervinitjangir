@@ -14,6 +14,8 @@ THEMES = {
         "tint": "#2B1219",
         "n1": "#22D3EE",
         "n2": "#A78BFA",
+        "n3": "#F472B6",
+        "aurora": ".22",
     },
     "light": {
         "bg": "#FFFFFF",
@@ -28,6 +30,8 @@ THEMES = {
         "tint": "#FFF1E3",
         "n1": "#0969DA",
         "n2": "#8250DF",
+        "n3": "#BF3989",
+        "aurora": ".10",
     },
 }
 
