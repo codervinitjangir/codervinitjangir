@@ -21,9 +21,7 @@
 
 <h2 align="center">⚡ Hɪ, I'ᴍ Vɪɴɪᴛ ⚡</h2>
 
-I'm a **backend and full-stack engineer** who likes building things that stay fast when lots of people use them at once. I founded **[VISION](https://visionexam.xyz)**, an AI exam proctoring platform that has run exams for **500+ students**.
-
-- 🛡️ Founder of **VISION**, a secure exam and AI proctoring platform
+- 🛡️ Founder of **[VISION](https://visionexam.xyz)**, an AI exam proctoring platform used by **500+ students**
 - 🏆 **Smart India Hackathon '26 Grand Finalist** with *Drishti*, a cybercrime radar for MHA (I4C)
 - 🌱 Open-source contributor to **pgmpy** and **p5.js**
 - 🧠 Sharpening **DSA** every week on LeetCode and CodeChef
