@@ -12,10 +12,6 @@ THEMES = {
         "green": "#3FB950",
         "grid": "#21262D",
         "tint": "#2B1219",
-        "n1": "#22D3EE",
-        "n2": "#A78BFA",
-        "n3": "#F472B6",
-        "aurora": ".22",
     },
     "light": {
         "bg": "#FFFFFF",
@@ -28,10 +24,6 @@ THEMES = {
         "green": "#1A7F37",
         "grid": "#EAEEF2",
         "tint": "#FFF1E3",
-        "n1": "#0969DA",
-        "n2": "#8250DF",
-        "n3": "#BF3989",
-        "aurora": ".10",
     },
 }
 
