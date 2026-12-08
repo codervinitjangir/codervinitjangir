@@ -138,8 +138,12 @@ def sky(t, W, H):
             f'<circle cx="{x}" cy="{y}" r="170" fill="{colour}" opacity="{t["aurora"]}" filter="url(#blur)">'
             f'<animateTransform attributeName="transform" type="translate" values="{path}" dur="{dur}s" repeatCount="indefinite"/></circle>'
         )
-    for _ in range(46):
+    stars = 0
+    while stars < 46:
         x, y = rnd.uniform(10, W - 10), rnd.uniform(44, H - 10)
+        if x < 1100 and 70 < y < 268:  # keep the text area clean
+            continue
+        stars += 1
         dur = rnd.uniform(2, 5)
         out.append(
             f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rnd.uniform(0.7, 1.7):.1f}" fill="{t["text"]}">'
