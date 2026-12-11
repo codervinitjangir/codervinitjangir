@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="218" viewBox="0 0 860 218" role="img" aria-label="Thought of the day: The function of good software is to make the complex appear to be simple. (Grady Booch)">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="252" viewBox="0 0 860 252" role="img" aria-label="Thought of the day: Perfection is achieved not when there is nothing more to add, but when there is nothing left to take away. (Antoine de Saint-Exupéry)">
   <title>Thought of the day</title>
   <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D1117"/><stop offset="1" stop-color="#2B1219"/></linearGradient></defs>
   <style>.q { animation: in 1s ease-out both; } @keyframes in { from { opacity: 0 } }</style>
-  <rect x="1" y="1" width="858" height="216" rx="16" fill="url(#g)" stroke="#30363D" stroke-width="1.5"/>
+  <rect x="1" y="1" width="858" height="250" rx="16" fill="url(#g)" stroke="#30363D" stroke-width="1.5"/>
   <text x="34" y="78" font-family="Georgia, serif" font-size="64" font-weight="700" fill="#FF5A5F">“</text>
-  <g class="q"><text x="84" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#E6EDF3">The function of good software is to make the</text><text x="84" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#E6EDF3">complex appear to be simple.</text></g>
-  <text x="824" y="170" text-anchor="end" font-family="Georgia, serif" font-size="64" font-weight="700" fill="#FF5A5F">”</text>
-  <rect x="84" y="166" width="34" height="4" rx="2" fill="#FF5A5F"/>
-  <text x="84" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-style="italic" fill="#FFC857">Grady Booch</text>
+  <g class="q"><text x="84" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#E6EDF3">Perfection is achieved not when there is nothing</text><text x="84" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#E6EDF3">more to add, but when there is nothing left to</text><text x="84" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#E6EDF3">take away.</text></g>
+  <text x="824" y="204" text-anchor="end" font-family="Georgia, serif" font-size="64" font-weight="700" fill="#FF5A5F">”</text>
+  <rect x="84" y="200" width="34" height="4" rx="2" fill="#FF5A5F"/>
+  <text x="84" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-style="italic" fill="#FFC857">Antoine de Saint-Exupéry</text>
 </svg>
